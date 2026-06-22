@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perdana Mentri — Portal Berita Terkini & Terpercaya Indonesia</title>
+  <meta name="description" content="PerdanaMentri.com adalah portal berita terkini, terlengkap, dan terpercaya. Dapatkan informasi terbaru seputar politik, ekonomi, teknologi, olahraga, hiburan, dan internasional.">
+  <meta name="keywords" content="berita terkini, berita hari ini, politik indonesia, ekonomi, teknologi, olahraga, perdana mentri">
+  <meta name="author" content="Perdana Mentri">
+  <meta property="og:title" content="Perdana Mentri — Portal Berita Terkini & Terpercaya">
+  <meta property="og:description" content="Portal berita terkini, terlengkap, dan terpercaya Indonesia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://perdanamentri.com">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23DC2626'/><text x='50' y='68' font-family='Arial' font-weight='900' font-size='55' fill='white' text-anchor='middle'>PM</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== BREAKING NEWS TICKER ========== -->
+  <div class="ticker" id="ticker">
+    <div class="ticker__label">
+      <span class="ticker__dot"></span>
+      BREAKING NEWS
+    </div>
+    <div class="ticker__track">
+      <div class="ticker__content" id="tickerContent">
+        <span class="ticker__item">Presiden Tandatangani RUU Ekonomi Digital Baru untuk Percepatan Transformasi Nasional</span>
+        <span class="ticker__item">IHSG Tembus Rekor Tertinggi Sepanjang Sejarah di Level 8.250 Poin</span>
+        <span class="ticker__item">Indonesia Resmi Jadi Tuan Rumah KTT G20 Digital Economy Summit 2027</span>
+        <span class="ticker__item">Timnas Indonesia Lolos ke Babak Final Piala Asia 2026 Setelah Kalahkan Jepang 2-1</span>
+        <span class="ticker__item">Gempa M 5.8 Guncang Sulawesi Utara, BMKG: Tidak Berpotensi Tsunami</span>
+        <!-- Duplicated for seamless scroll -->
+        <span class="ticker__item">Presiden Tandatangani RUU Ekonomi Digital Baru untuk Percepatan Transformasi Nasional</span>
+        <span class="ticker__item">IHSG Tembus Rekor Tertinggi Sepanjang Sejarah di Level 8.250 Poin</span>
+        <span class="ticker__item">Indonesia Resmi Jadi Tuan Rumah KTT G20 Digital Economy Summit 2027</span>
+        <span class="ticker__item">Timnas Indonesia Lolos ke Babak Final Piala Asia 2026 Setelah Kalahkan Jepang 2-1</span>
+        <span class="ticker__item">Gempa M 5.8 Guncang Sulawesi Utara, BMKG: Tidak Berpotensi Tsunami</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav" id="navbar">
+    <div class="container">
+      <div class="nav__top">
+        <!-- Logo -->
+        <a href="/" class="nav__brand">
+          <div class="nav__logo">
+            <div class="nav__logo-icon">PM</div>
+            <div class="nav__logo-text">
+              <span class="name">PERDANA MENTRI</span>
+              <span class="tagline">Portal Berita Terpercaya</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- DateTime & Actions -->
+        <div class="nav__actions">
+          <div class="nav__datetime" id="navDatetime">
+            <span class="nav__date" id="navDate">Rabu, 18 Juni 2026</span>
+            <span class="nav__time" id="navTime">20:00 WIB</span>
+          </div>
+
+          <button class="nav__btn" id="searchToggle" aria-label="Cari berita">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+
+          <button class="nav__btn" id="themeToggle" aria-label="Ganti tema">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <button class="nav__btn" id="menuToggle" aria-label="Menu" style="display:none;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="nav__categories">
+      <div class="container">
+        <ul class="nav__cat-list" id="categoryNav">
+          <li class="nav__cat-item active" data-category="terbaru">🏠 Terbaru</li>
+          <li class="nav__cat-item" data-category="politik">🏛️ Politik</li>
+          <li class="nav__cat-item" data-category="ekonomi">📊 Ekonomi</li>
+          <li class="nav__cat-item" data-category="teknologi">💻 Teknologi</li>
+          <li class="nav__cat-item" data-category="olahraga">⚽ Olahraga</li>
+          <li class="nav__cat-item" data-category="hiburan">🎬 Hiburan</li>
+          <li class="nav__cat-item" data-category="internasional">🌍 Internasional</li>
+          <li class="nav__cat-item" data-category="kesehatan">🏥 Kesehatan</li>
+          <li class="nav__cat-item" data-category="pendidikan">📚 Pendidikan</li>
+          <li class="nav__cat-item" data-category="gaya-hidup">✨ Gaya Hidup</li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== SEARCH OVERLAY ========== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" class="search-box__input" placeholder="Cari berita, topik, atau kata kunci..." id="searchInput" autocomplete="off">
+      <p style="font-size:0.78rem; color:var(--text-tertiary); margin-top:var(--space-sm); padding:0 var(--space-sm);">Tekan <kbd style="background:var(--bg-tertiary); padding:2px 6px; border-radius:4px; font-family:var(--font-mono); font-size:0.72rem;">ESC</kbd> untuk menutup</p>
+    </div>
+  </div>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu__overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="mobileClose" aria-label="Tutup menu">✕</button>
+    <div class="nav__logo" style="margin-bottom:var(--space-lg);">
+      <div class="nav__logo-icon">PM</div>
+      <div class="nav__logo-text">
+        <span class="name">PERDANA MENTRI</span>
+        <span class="tagline">Portal Berita Terpercaya</span>
+      </div>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__item" href="#">🏠 Beranda</a></li>
+      <li><a class="mobile-menu__item" href="#">🏛️ Politik</a></li>
+      <li><a class="mobile-menu__item" href="#">📊 Ekonomi</a></li>
+      <li><a class="mobile-menu__item" href="#">💻 Teknologi</a></li>
+      <li><a class="mobile-menu__item" href="#">⚽ Olahraga</a></li>
+      <li><a class="mobile-menu__item" href="#">🎬 Hiburan</a></li>
+      <li><a class="mobile-menu__item" href="#">🌍 Internasional</a></li>
+      <li><a class="mobile-menu__item" href="#">🏥 Kesehatan</a></li>
+      <li><a class="mobile-menu__item" href="#">📚 Pendidikan</a></li>
+      <li><a class="mobile-menu__item" href="#">✨ Gaya Hidup</a></li>
+    </ul>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__grid">
+        <!-- Main Hero Article -->
+        <article class="hero__main animate-fade-in-up">
+          <img src="assets/hero-politik.png" alt="Presiden tandatangani RUU baru" class="hero__main-img" loading="eager">
+          <div class="hero__main-overlay">
+            <div class="hero__main-content">
+              <span class="badge badge--accent">🔥 Berita Utama</span>
+              <h1 class="headline headline--hero">Presiden Resmi Tandatangani RUU Ekonomi Digital, Targetkan Indonesia Jadi Hub Teknologi Asia Tenggara 2030</h1>
+              <p class="hero__excerpt">Undang-undang baru ini memberikan kerangka regulasi yang komprehensif untuk startup, fintech, e-commerce, dan pengembangan AI di Indonesia. Pemerintah mengalokasikan Rp 45 triliun untuk infrastruktur digital nasional.</p>
+              <div class="meta meta--light">
+                <span>Politik</span>
+                <span class="meta__dot"></span>
+                <span>18 Juni 2026</span>
+                <span class="meta__dot"></span>
+                <span>5 menit baca</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Side Hero Articles -->
+        <div class="hero__side">
+          <article class="hero__side-card animate-fade-in-up delay-1">
+            <img src="assets/hero-ekonomi.png" alt="IHSG rekor tertinggi" class="hero__side-img" loading="eager">
+            <div class="hero__side-overlay">
+              <span class="badge badge--secondary">📊 Ekonomi</span>
+              <h2 class="headline headline--side">IHSG Tembus Rekor 8.250, Investor Asing Beli Bersih Rp 3,2 Triliun dalam Sepekan</h2>
+              <div class="meta meta--light">
+                <span>2 jam lalu</span>
+                <span class="meta__dot"></span>
+                <span>3 menit baca</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="hero__side-card animate-fade-in-up delay-2">
+            <img src="assets/hero-olahraga.png" alt="Timnas Indonesia menang" class="hero__side-img" loading="eager">
+            <div class="hero__side-overlay">
+              <span class="badge badge--success">⚽ Olahraga</span>
+              <h2 class="headline headline--side">Timnas Indonesia Ukir Sejarah! Lolos ke Final Piala Asia Setelah 30 Tahun Penantian</h2>
+              <div class="meta meta--light">
+                <span>4 jam lalu</span>
+                <span class="meta__dot"></span>
+                <span>4 menit baca</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <section class="content">
+    <div class="container">
+      <div class="content__grid">
+
+        <!-- Left: News Sections -->
+        <main>
+
+          <!-- Berita Terbaru Section -->
+          <div class="news-section">
+            <h2 class="headline headline--section">Berita Terbaru</h2>
+            <div class="news-grid">
+
+              <article class="news-card animate-fade-in-up">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-teknologi.png" alt="AI Indonesia" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--info">💻 Teknologi</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Indonesia Luncurkan Pusat AI Nasional Senilai Rp 12 Triliun di IKN Nusantara</h3>
+                  <p class="news-card__excerpt">Pusat kecerdasan buatan ini akan menjadi yang terbesar di Asia Tenggara, dengan fokus pada pengembangan model bahasa Indonesia dan solusi AI untuk pertanian dan kesehatan.</p>
+                  <div class="meta">
+                    <span>Teknologi</span>
+                    <span class="meta__dot"></span>
+                    <span>1 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card animate-fade-in-up delay-1">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-kesehatan.png" alt="Vaksin baru Indonesia" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--success">🏥 Kesehatan</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Bio Farma Sukses Uji Klinis Fase 3 Vaksin Dengue Pertama Buatan Indonesia</h3>
+                  <p class="news-card__excerpt">Vaksin dengue buatan dalam negeri menunjukkan efikasi 89% dalam uji klinis yang melibatkan 15.000 relawan di 8 provinsi. BPOM ditargetkan beri izin edar akhir 2026.</p>
+                  <div class="meta">
+                    <span>Kesehatan</span>
+                    <span class="meta__dot"></span>
+                    <span>3 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card animate-fade-in-up delay-2">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-internasional.png" alt="KTT ASEAN" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--glass">🌍 Internasional</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">ASEAN Sepakat Bentuk Mata Uang Digital Bersama untuk Perdagangan Intra-Regional</h3>
+                  <p class="news-card__excerpt">Sepuluh negara ASEAN menyepakati pembentukan Central Bank Digital Currency (CBDC) bersama untuk memfasilitasi perdagangan lintas batas yang lebih efisien.</p>
+                  <div class="meta">
+                    <span>Internasional</span>
+                    <span class="meta__dot"></span>
+                    <span>5 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Politik Section -->
+          <div class="news-section">
+            <h2 class="headline headline--section">Politik & Pemerintahan</h2>
+            <div class="news-grid">
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-politik.png" alt="Sidang DPR" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--accent">🏛️ Politik</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">DPR Sahkan 5 RUU Prioritas Prolegnas di Masa Sidang Terakhir 2026</h3>
+                  <p class="news-card__excerpt">Lima RUU yang disahkan mencakup perlindungan data pribadi, keamanan siber, energi terbarukan, kesejahteraan pekerja, dan reformasi pendidikan tinggi.</p>
+                  <div class="meta">
+                    <span>Politik</span>
+                    <span class="meta__dot"></span>
+                    <span>6 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-internasional.png" alt="Menlu Indonesia" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--accent">🏛️ Politik</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Menlu RI Pimpin Mediasi Konflik di Kawasan Pasifik, Dunia Puji Diplomasi Indonesia</h3>
+                  <p class="news-card__excerpt">Indonesia kembali menunjukkan peran strategis dalam diplomasi internasional dengan berhasil memfasilitasi perundingan damai.</p>
+                  <div class="meta">
+                    <span>Politik</span>
+                    <span class="meta__dot"></span>
+                    <span>8 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-ekonomi.png" alt="Kabinet baru" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--accent">🏛️ Politik</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Presiden Reshuffle 6 Menteri, Fokus Percepatan Program Ekonomi Hijau</h3>
+                  <p class="news-card__excerpt">Enam menteri baru dilantik dengan mandat khusus untuk mempercepat transisi energi dan pembangunan infrastruktur berkelanjutan.</p>
+                  <div class="meta">
+                    <span>Politik</span>
+                    <span class="meta__dot"></span>
+                    <span>10 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Ekonomi & Bisnis Section -->
+          <div class="news-section">
+            <h2 class="headline headline--section">Ekonomi & Bisnis</h2>
+            <div class="news-grid">
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-ekonomi.png" alt="Pertumbuhan ekonomi" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--secondary">📊 Ekonomi</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Pertumbuhan Ekonomi Q2 2026 Capai 5,8%, Tertinggi dalam Satu Dekade Terakhir</h3>
+                  <p class="news-card__excerpt">BPS melaporkan pertumbuhan ekonomi kuartal kedua melampaui ekspektasi, didorong oleh konsumsi domestik yang kuat dan ekspor komoditas yang melonjak.</p>
+                  <div class="meta">
+                    <span>Ekonomi</span>
+                    <span class="meta__dot"></span>
+                    <span>7 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-teknologi.png" alt="Startup unicorn" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--secondary">📊 Ekonomi</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">3 Startup Indonesia Masuk Daftar Unicorn Baru, Total Valuasi Rp 180 Triliun</h3>
+                  <p class="news-card__excerpt">Ekosistem startup Indonesia semakin matang dengan munculnya tiga unicorn baru di sektor healthtech, edtech, dan agritech.</p>
+                  <div class="meta">
+                    <span>Bisnis</span>
+                    <span class="meta__dot"></span>
+                    <span>9 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-internasional.png" alt="Rupiah menguat" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--secondary">📊 Ekonomi</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Rupiah Menguat ke Level Rp 15.200 per Dolar AS, BI Optimistis Tren Berlanjut</h3>
+                  <p class="news-card__excerpt">Penguatan rupiah didukung oleh surplus neraca perdagangan dan masuknya arus modal asing ke pasar obligasi pemerintah.</p>
+                  <div class="meta">
+                    <span>Ekonomi</span>
+                    <span class="meta__dot"></span>
+                    <span>11 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Hiburan Section -->
+          <div class="news-section">
+            <h2 class="headline headline--section">Hiburan & Budaya</h2>
+            <div class="news-grid">
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-hiburan.png" alt="Film Indonesia menang" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--glass">🎬 Hiburan</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Film Indonesia Raih Penghargaan Tertinggi di Festival Film Cannes 2026</h3>
+                  <p class="news-card__excerpt">Film garapan sutradara muda Indonesia berhasil membawa pulang Palme d'Or, menjadi film Asia Tenggara pertama yang meraih penghargaan tersebut.</p>
+                  <div class="meta">
+                    <span>Hiburan</span>
+                    <span class="meta__dot"></span>
+                    <span>12 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-hiburan.png" alt="Konser internasional" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--glass">🎬 Hiburan</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">Jakarta International Music Festival 2026 Hadirkan 50 Artis dari 20 Negara</h3>
+                  <p class="news-card__excerpt">Festival musik terbesar di Asia Tenggara ini digelar selama tiga hari di JIS dan diperkirakan menarik 200.000 pengunjung.</p>
+                  <div class="meta">
+                    <span>Hiburan</span>
+                    <span class="meta__dot"></span>
+                    <span>14 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="news-card">
+                <div class="news-card__img-wrapper">
+                  <img src="assets/hero-kesehatan.png" alt="Warisan budaya UNESCO" class="news-card__img" loading="lazy">
+                  <span class="news-card__badge badge badge--glass">🎬 Budaya</span>
+                </div>
+                <div class="news-card__body">
+                  <h3 class="headline headline--card">UNESCO Tetapkan 3 Warisan Budaya Tak Benda Indonesia Baru ke Daftar Dunia</h3>
+                  <p class="news-card__excerpt">Tiga tradisi budaya Indonesia kini resmi diakui sebagai warisan budaya tak benda oleh UNESCO, memperkuat posisi Indonesia sebagai negara kaya budaya.</p>
+                  <div class="meta">
+                    <span>Budaya</span>
+                    <span class="meta__dot"></span>
+                    <span>16 jam lalu</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+        </main>
+
+        <!-- Right: Sidebar -->
+        <aside class="sidebar">
+
+          <!-- Weather Widget -->
+          <div class="sidebar__widget">
+            <h3 class="sidebar__title"><span class="icon">🌤️</span> Cuaca Hari Ini</h3>
+            <div class="weather">
+              <div class="weather__icon">⛅</div>
+              <div class="weather__info">
+                <div class="weather__temp">31°C</div>
+                <div class="weather__desc">Berawan Sebagian</div>
+                <div class="weather__location">Jakarta, Indonesia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending Widget -->
+          <div class="sidebar__widget">
+            <h3 class="sidebar__title"><span class="icon">🔥</span> Trending Sekarang</h3>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">01</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">RUU Ekonomi Digital Disahkan, Ini 7 Poin Penting yang Harus Diketahui</div>
+                <div class="trending-item__meta">Politik • 15.2K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">02</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">Timnas Indonesia vs Korea Selatan: Jadwal, Prediksi, dan Susunan Pemain Final</div>
+                <div class="trending-item__meta">Olahraga • 12.8K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">03</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">IHSG Tembus Rekor, Saham-Saham Ini Jadi Bintang Hari Ini</div>
+                <div class="trending-item__meta">Ekonomi • 9.5K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">04</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">Pusat AI Nasional IKN: Kapan Beroperasi dan Apa Manfaatnya?</div>
+                <div class="trending-item__meta">Teknologi • 8.1K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">05</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">Film Indonesia Menang di Cannes: Siapa Sutradara di Baliknya?</div>
+                <div class="trending-item__meta">Hiburan • 7.3K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">06</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">Vaksin Dengue Buatan Indonesia Siap Diproduksi Massal Akhir Tahun</div>
+                <div class="trending-item__meta">Kesehatan • 6.9K dibaca</div>
+              </div>
+            </div>
+
+            <div class="trending-item">
+              <span class="trending-item__rank">07</span>
+              <div class="trending-item__content">
+                <div class="trending-item__title">Rupiah Menguat Tajam, Dampaknya Terhadap Harga BBM dan Kebutuhan Pokok</div>
+                <div class="trending-item__meta">Ekonomi • 5.4K dibaca</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Berita Pilihan Editor -->
+          <div class="sidebar__widget">
+            <h3 class="sidebar__title"><span class="icon">⭐</span> Pilihan Editor</h3>
+
+            <div class="news-card--mini">
+              <div class="news-card__thumb">
+                <img src="assets/hero-teknologi.png" alt="Editor pick 1" loading="lazy">
+              </div>
+              <div>
+                <h4 class="headline headline--card">Bagaimana Indonesia Menjadi Pemimpin Ekonomi Hijau ASEAN</h4>
+                <div class="meta">
+                  <span>Opini</span>
+                  <span class="meta__dot"></span>
+                  <span>15 menit baca</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="news-card--mini">
+              <div class="news-card__thumb">
+                <img src="assets/hero-kesehatan.png" alt="Editor pick 2" loading="lazy">
+              </div>
+              <div>
+                <h4 class="headline headline--card">Revolusi Telemedicine: 40 Juta Rakyat Kini Akses Dokter via Smartphone</h4>
+                <div class="meta">
+                  <span>Kesehatan</span>
+                  <span class="meta__dot"></span>
+                  <span>8 menit baca</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="news-card--mini">
+              <div class="news-card__thumb">
+                <img src="assets/hero-hiburan.png" alt="Editor pick 3" loading="lazy">
+              </div>
+              <div>
+                <h4 class="headline headline--card">Gen Z dan Masa Depan Demokrasi Indonesia: Sebuah Kajian Mendalam</h4>
+                <div class="meta">
+                  <span>Analisis</span>
+                  <span class="meta__dot"></span>
+                  <span>12 menit baca</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Newsletter -->
+          <div class="sidebar__widget newsletter">
+            <h3 class="sidebar__title"><span class="icon">📬</span> Newsletter Harian</h3>
+            <p class="newsletter__text">Dapatkan rangkuman berita terpenting langsung di inbox Anda setiap pagi. Gratis, tanpa spam.</p>
+            <form class="newsletter__form" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan!');">
+              <input type="email" class="newsletter__input" placeholder="Masukkan email Anda" required>
+              <button type="submit" class="newsletter__btn">Berlangganan Gratis →</button>
+            </form>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIDEO SECTION ========== -->
+  <section class="video-section">
+    <div class="container">
+      <h2 class="headline headline--section">📹 Video Berita</h2>
+      <div class="video-grid">
+
+        <!-- Main Video -->
+        <div class="video-card">
+          <div class="video-card__img-wrapper">
+            <img src="assets/hero-politik.png" alt="Video berita utama" class="video-card__img" loading="lazy">
+            <div class="video-card__play">
+              <div class="video-card__play-btn">▶</div>
+            </div>
+            <span class="video-card__duration">12:45</span>
+          </div>
+          <div class="video-card__info">
+            <span class="badge badge--accent" style="margin-bottom:var(--space-sm)">EKSKLUSIF</span>
+            <h3 class="headline headline--card">Wawancara Eksklusif: Presiden Bicara Soal Visi Indonesia 2045 dan Tantangan Global</h3>
+            <div class="meta">
+              <span>Video</span>
+              <span class="meta__dot"></span>
+              <span>125K views</span>
+              <span class="meta__dot"></span>
+              <span>Hari ini</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video List -->
+        <div class="video-list">
+
+          <div class="video-list-item">
+            <div class="video-list-item__thumb">
+              <img src="assets/hero-olahraga.png" alt="Video olahraga" loading="lazy">
+              <div class="video-list-item__play">
+                <div class="video-list-item__play-icon">▶</div>
+              </div>
+            </div>
+            <div>
+              <h4 class="video-list-item__title">Highlight: Gol-Gol Terbaik Timnas Indonesia di Piala Asia 2026</h4>
+              <div class="meta">
+                <span>8:32</span>
+                <span class="meta__dot"></span>
+                <span>89K views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-list-item">
+            <div class="video-list-item__thumb">
+              <img src="assets/hero-teknologi.png" alt="Video teknologi" loading="lazy">
+              <div class="video-list-item__play">
+                <div class="video-list-item__play-icon">▶</div>
+              </div>
+            </div>
+            <div>
+              <h4 class="video-list-item__title">Tur Virtual: Begini Canggihnya Pusat AI Nasional di IKN Nusantara</h4>
+              <div class="meta">
+                <span>15:20</span>
+                <span class="meta__dot"></span>
+                <span>67K views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-list-item">
+            <div class="video-list-item__thumb">
+              <img src="assets/hero-ekonomi.png" alt="Video ekonomi" loading="lazy">
+              <div class="video-list-item__play">
+                <div class="video-list-item__play-icon">▶</div>
+              </div>
+            </div>
+            <div>
+              <h4 class="video-list-item__title">Analisis: Mengapa IHSG Terus Cetak Rekor dan Apa Artinya bagi Investor</h4>
+              <div class="meta">
+                <span>10:15</span>
+                <span class="meta__dot"></span>
+                <span>45K views</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-list-item">
+            <div class="video-list-item__thumb">
+              <img src="assets/hero-hiburan.png" alt="Video hiburan" loading="lazy">
+              <div class="video-list-item__play">
+                <div class="video-list-item__play-icon">▶</div>
+              </div>
+            </div>
+            <div>
+              <h4 class="video-list-item__title">Behind the Scene: Perjalanan Film Indonesia ke Panggung Cannes</h4>
+              <div class="meta">
+                <span>18:40</span>
+                <span class="meta__dot"></span>
+                <span>38K views</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- Brand Column -->
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__logo-icon">PM</div>
+            <span class="footer__logo-name">PERDANA MENTRI</span>
+          </div>
+          <p class="footer__desc">Portal berita terkini, terlengkap, dan terpercaya Indonesia. Menyajikan informasi akurat dan berimbang untuk masyarakat Indonesia.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48V13a8.28 8.28 0 005.58 2.15V11.7a4.83 4.83 0 01-3.77-1.63V6.69h3.77z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kategori -->
+        <div>
+          <h4 class="footer__col-title">Kategori</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Politik</a></li>
+            <li><a href="#" class="footer__link">Ekonomi & Bisnis</a></li>
+            <li><a href="#" class="footer__link">Teknologi</a></li>
+            <li><a href="#" class="footer__link">Olahraga</a></li>
+            <li><a href="#" class="footer__link">Hiburan</a></li>
+            <li><a href="#" class="footer__link">Internasional</a></li>
+            <li><a href="#" class="footer__link">Kesehatan</a></li>
+            <li><a href="#" class="footer__link">Pendidikan</a></li>
+          </ul>
+        </div>
+
+        <!-- Layanan -->
+        <div>
+          <h4 class="footer__col-title">Layanan</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Redaksi</a></li>
+            <li><a href="#" class="footer__link">Pedoman Media Siber</a></li>
+            <li><a href="#" class="footer__link">Iklan</a></li>
+            <li><a href="#" class="footer__link">Newsletter</a></li>
+            <li><a href="#" class="footer__link">RSS Feed</a></li>
+            <li><a href="#" class="footer__link">Karir</a></li>
+          </ul>
+        </div>
+
+        <!-- Tentang -->
+        <div>
+          <h4 class="footer__col-title">Tentang</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Tentang Kami</a></li>
+            <li><a href="#" class="footer__link">Kontak</a></li>
+            <li><a href="#" class="footer__link">Kebijakan Privasi</a></li>
+            <li><a href="#" class="footer__link">Syarat & Ketentuan</a></li>
+            <li><a href="#" class="footer__link">Peta Situs</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer__bottom">
+        <span>© 2026 PerdanaMentri.com — Seluruh hak cipta dilindungi.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat Layanan</a>
+          <a href="#">Peta Situs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
