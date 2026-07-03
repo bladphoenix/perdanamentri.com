@@ -214,6 +214,7 @@
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.style.opacity = '';
             entry.target.classList.add('animate-fade-in-up');
             observer.unobserve(entry.target);
           }
@@ -227,6 +228,7 @@
 
     // Observe news cards and sections for scroll animation
     $$('.news-card, .sidebar__widget, .video-card, .video-list-item').forEach((el) => {
+      el.classList.remove('animate-fade-in-up'); // Remove so it can trigger later
       el.style.opacity = '0';
       observer.observe(el);
     });

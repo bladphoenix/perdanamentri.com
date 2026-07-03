@@ -1,0 +1,71 @@
+Update Log - PerdanaMentri.com
+=========================================
+
+1. HIRARKI & STRUKTUR DIREKTORI (Terbaru)
+-----------------------------------------
+perdanamentri.com/
+|   .htaccess
+|   article.php
+|   category.php
+|   database.sql
+|   index.php
+|   README.md
+|   script.js
+|   style.css
+|   update.txt
+|   
++---admin/ (Sistem Panel Admin / CMS)
+|   |   articles.php
+|   |   article_delete.php
+|   |   article_form.php
+|   |   categories.php
+|   |   category_delete.php
+|   |   category_form.php
+|   |   index.php
+|   |   login.php
+|   |   logout.php
+|   |   
+|   +---config/
+|   |       db.php (File Koneksi Database)
+|   |       
+|   \---includes/
+|           auth.php (Pengecekan Sesi & Login)
+|           footer.php
+|           header.php
+|           
++---assets/
+|   |   [Berbagai macam file gambar utama & ikon]
+|   |   
+|   \---uploads/
+|           [Direktori penyimpanan dinamis file gambar yang diunggah dari admin]
+|           
+\---backup/
+    |   .htaccess
+    |   index.html (Arsip template HTML statis lama)
+    |   script.js
+    |   style.css
+    |   
+    \---assets/
+            [Arsip gambar template statis]
+
+
+2. RANGKUMAN PERUBAHAN BESAR (MAJOR CHANGES)
+-----------------------------------------
+Berdasarkan pembacaan struktur di atas dan perbedaan dengan spek di README, berikut ini perubahan mendasar yang telah Anda lakukan:
+
+A. Migrasi dari HTML Statis ke PHP Dinamis
+   - Proyek tidak lagi hanya berupa template frontend (`index.html`), melainkan sudah menjadi aplikasi berbasis server (PHP) melalui `index.php`, `article.php`, dan `category.php`.
+   - File template statis lama diamankan ke dalam folder `/backup`.
+
+B. Integrasi Database & Penyimpanan Lokal (SQL)
+   - Adanya file `database.sql` yang menjadi kerangka struktur data proyek (tabel kategori, artikel, dll).
+   - Penambahan koneksi ke database menggunakan antarmuka PDO yang berada di `admin/config/db.php`.
+
+C. Pembuatan Panel Admin Backend (CMS)
+   - Folder `/admin` dibuat khusus untuk mengelola konten website (Content Management System).
+   - Terdapat fitur CRUD (Create, Read, Update, Delete) yang lengkap baik untuk *Articles* maupun *Categories*.
+   - Keamanan dengan sistem login dan otentikasi session (melalui `login.php`, `logout.php`, dan `includes/auth.php`).
+   - Sistem upload gambar otomatis ke dalam direktori `/assets/uploads/`.
+
+D. Render Data Frontend Secara Otomatis
+   - Frontend tidak lagi me-render data hard-coded melainkan menggunakan query untuk menarik data (berita utama, breaking news, dll) dan me-loop (`foreach`) isi database tersebut untuk menyesuaikan UI situs.
